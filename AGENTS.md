@@ -25,7 +25,7 @@ tools/
 │       ├── index.html   エントリ
 │       ├── *.tsx など   実装（vanilla JS または React）
 │       ├── og.tsx       OGP 画像に載せる画面ミニチュア
-│       ├── README.md    設計と判断の記録（人間向け）
+│       ├── README.md    設計と判断の記録（人間向け。調整値はコードの定数を正本にして書かない）
 │       ├── AGENTS.md    このツールを触るときの編集ルール（任意）
 │       └── CLAUDE.md    `read @AGENTS.md` だけ書く（任意）
 ├── dist/            Vite build 出力（gitignore、デプロイ対象）
@@ -56,8 +56,11 @@ bun run dev      # ローカル開発サーバ（Vite dev）
 
 - HTML / CSS / JS + Vite MPA（Vanilla JS または React。JSX 対応）
 - Tailwind CSS v4（@tailwindcss/vite。スタイルはユーティリティ class を基本とし、表現しづらいものだけ各ツールの CSS に @layer components で書く）
+  - ツールの CSS で `@layer` を使うときは、ファイル先頭に `@layer theme, base, components, utilities;` を書く。ビルド後はツール CSS が `global.css` より先に読まれ、`components` が preflight に負ける（dev では再現しない）
 - TypeScript（オプション、any は禁止）
+- バイナリを手組みするときは、生成物を実装と別の経路でパースし直すテストを書く。UltraHDR JPEG では XMP の `Item:Length` や MPF のオフセットがずれても、gain map が黙って無視されて普通の JPEG として表示された
 - Cloudflare Workers static assets（wrangler）
+  - 公開の完了は、X などで OGP カードが実際に展開されるのを見てから判断する。2026-07 に zone の Bot Fight Mode が SNS のクローラを弾き、deploy は成功したのにカードが出なかった
 - bun（パッケージ管理）
 - mise（ツール管理）
 
