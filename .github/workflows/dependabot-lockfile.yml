@@ -1,4 +1,8 @@
 name: dependabot-lockfile
+# pull_request_target は公開 repo では GitHub が既定で止める。dependabot 起動の pull_request は
+# token が既定で read-only だが、permissions で contents: write に上げられる。
+# PR head の workflow 定義で動くので、github_actions の更新 PR（この job の action を差し替えうる）
+# では write token を持たせないよう、bun の更新 PR だけで動かす。
 on:
   pull_request:
     types: [opened, synchronize]
@@ -9,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   regenerate:
-    if: github.actor == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'dependabot/bun/')
     runs-on: ubuntu-latest
     steps:
       # Resolve tools from the base branch before loading the Dependabot manifest.
