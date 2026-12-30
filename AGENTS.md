@@ -65,7 +65,3 @@ bun run dev      # ローカル開発サーバ（Vite dev）
 - mise（ツール管理）
 
 - Vite 設定・ビルド時生成・TSX 動的読み込みの学びは `.agents/skills/coding/`（session-retro が維持）を参照
-
-## Pullfrog
-
-設定の正本は [`.github/pullfrog.config.sh`](.github/pullfrog.config.sh)。初回レビューは自動、追加コミットの再レビューは無効。追加レビューは必要時に `@pullfrog` で依頼する。
