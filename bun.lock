@@ -6,7 +6,7 @@
       "name": "tools",
       "dependencies": {
         "@fontsource/sawarabi-gothic": "5.3.2",
-        "@fontsource/sawarabi-mincho": "5.3.1",
+        "@fontsource/sawarabi-mincho": "6.0.0",
         "@jsquash/avif": "2.1.1",
         "react": "19.3.1",
         "react-dom": "19.3.1",
@@ -109,7 +109,7 @@
 
     "@fontsource/sawarabi-gothic": ["@fontsource/sawarabi-gothic@5.3.2", "", {}, "sha512-eNm9Vio0oncBXvoxLbewP9zjwOaeL93lkT3YxC/NVF06keIR/+kTvvqbc9UHw/0Lim1ZUCApCyLkoS7pvo6DuQ=="],
 
-    "@fontsource/sawarabi-mincho": ["@fontsource/sawarabi-mincho@5.3.1", "", {}, "sha512-WTj8m1uM8RZXMHNygpJboCe7/ctloDO/b69mVvwCqGBKWRExwincG7NlyH8QiasxJz8B5/eBxMBqj7uWpWjgEA=="],
+    "@fontsource/sawarabi-mincho": ["@fontsource/sawarabi-mincho@6.0.0", "", {}, "sha512-zbVx4ikJN1UTyhu+Z5DA/pj/naaJMHVw82RTCzEQ0G5lVT8AydD6qWiFwQgkoPVPIvljZm5WY66RkLWlgCw9/Q=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 
